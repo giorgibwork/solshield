@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solshield"
+version = "0.2.0"
+description = "Open-source Solana decentralization telemetry, Nakamoto coefficient monitor, and censorship-resistant multi-RPC failover toolkit."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Giorgi", email = "giorgibwork@users.noreply.github.com"}]
+keywords = ["solana", "decentralization", "censorship-resistance", "rpc", "nakamoto-coefficient"]
+
+[project.scripts]
+solshield = "solshield.cli:main"

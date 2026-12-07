@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolShield — Solana Decentralization & Censorship-Resistance Monitor</title>
+  <meta name="description" content="Live Solana Mainnet-Beta Nakamoto Coefficient, Superminority stake monitor, outside-superminority rebalancing, and multi-RPC censorship-resistance router." />
+  <style>
+    :root {
+      --bg: #070a0f;
+      --bg-card: #0e141f;
+      --bg-card-alt: #131c2b;
+      --border: #1e2d44;
+      --text: #e6edf7;
+      --muted: #8ea3bf;
+      --emerald: #14f195;
+      --cyan: #00d4ff;
+      --amber: #f5b942;
+      --red: #ff5c7a;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 12% 0%, #0d1d2e 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      display: grid; place-items: center; color: #05110c; font-weight: 900; font-family: var(--mono);
+    }
+    h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { font-size: 0.86rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      background: var(--bg-card-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: border-color 0.15s, transform 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .btn.primary { background: var(--emerald); color: #04130c; border-color: var(--emerald); }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-family: var(--mono); border: 1px solid var(--border); background: #0b121c;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin: 18px 0 20px; font-size: 0.82rem; color: var(--muted); font-family: var(--mono);
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-size: 1.95rem; font-weight: 800; font-family: var(--mono); margin: 4px 0; color: var(--emerald); }
+    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-note { font-size: 0.78rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    h2 { font-size: 1.02rem; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-family: var(--mono); }
+    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #182334; white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; }
+    .badge {
+      padding: 2px 7px; border-radius: 5px; font-size: 0.72rem; font-weight: 700; display: inline-block;
+    }
+    .badge.ok { background: rgba(20, 241, 149, 0.14); color: var(--emerald); border: 1px solid rgba(20, 241, 149, 0.35); }
+    .badge.warn { background: rgba(245, 185, 66, 0.14); color: var(--amber); border: 1px solid rgba(245, 185, 66, 0.35); }
+    .badge.err { background: rgba(255, 92, 122, 0.14); color: var(--red); border: 1px solid rgba(255, 92, 122, 0.35); }
+
+    .calc-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    input[type="number"] {
+      background: #090e16; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 8px; font-family: var(--mono); width: 140px; font-size: 0.88rem;
+    }
+    .code-box {
+      background: #06090e; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      font-family: var(--mono); font-size: 0.78rem; color: #bfe8ff; overflow-x: auto; white-space: pre;
+    }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--emerald); color: #04130c;
+      padding: 9px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; display: none; z-index: 99;
+    }
+    footer {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <h1>SolShield</h1>
+          <div class="sub" data-i18n="subtitle">Solana Decentralization Telemetry &amp; Censorship-Resistant Multi-RPC Router</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="langBtn" type="button">ქართული (KA)</button>
+        <button class="btn primary" id="liveBtn" type="button" data-i18n="refreshBtn">Probe Live Mainnet RPC</button>
+        <a class="btn" href="https://github.com/giorgibwork/solshield" target="_blank" rel="noopener">GitHub SDK</a>
+      </div>
+    </header>
+
+    <div class="hero-meta">
+      <span class="pill"><span class="dot" id="netDot"></span><span id="netStatus">MAINNET-BETA LIVE</span></span>
+      <span id="metaEpoch">Epoch: —</span>
+      <span id="metaSlot">Slot: —</span>
+      <span id="metaUpdated">Snapshot: —</span>
+    </div>
+
+    <section class="kpis">
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpiNakamoto">Nakamoto Coefficient</div>
+        <div class="kpi-val" id="kpiNakamoto">—</div>
+        <div class="kpi-note" data-i18n="kpiNakamotoNote">Min validators controlling &gt;33.3% active stake</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpiHealth">Decentralization Score</div>
+        <div class="kpi-val cyan" id="kpiHealth">—</div>
+        <div class="kpi-note" id="kpiGiniNote">Gini: — | HHI: —</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpiTop10">Top-10 / Top-33 Stake</div>
+        <div class="kpi-val amber" id="kpiTop">—</div>
+        <div class="kpi-note" id="kpiValsNote">Active: — | Delinquent: —</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpiRpc">Healthy Public RPCs</div>
+        <div class="kpi-val" id="kpiRpc">—</div>
+        <div class="kpi-note" id="kpiRpcNote">Multi-RPC censorship divergence monitor</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>
+          <span data-i18n="chartTitle">Superminority Stake Concentration (&gt;33.3% Halt Threshold)</span>
+          <span class="badge warn" id="haltBadge">Halt Line: 33.3%</span>
+        </h2>
+        <p class="desc" data-i18n="chartDesc">Each bar shows a top validator's share of total active Solana stake. Red/amber bars form the current Superminority.</p>
+        <div id="svgChart" style="width:100%;overflow-x:auto;"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span data-i18n="rpcTitle">Censorship-Resistant Multi-RPC Probe</span>
+          <span class="badge ok" id="rpcBadge">Quorum Active</span>
+        </h2>
+        <p class="desc" data-i18n="rpcDesc">Parallel independent RPC probing detects silent slot lag, forks, or provider censorship before dApps route transactions.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Provider</th><th>Slot</th><th>Skew</th><th>Latency</th><th>Status</th></tr>
+            </thead>
+            <tbody id="rpcBody">
+              <tr><td colspan="5">Loading snapshot...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2>
+        <span data-i18n="rebalTitle">Raise the Nakamoto Coefficient — Outside-Superminority Validators</span>
+        <span class="badge ok" data-i18n="rebalBadge">0–5% Comm · High Uptime</span>
+      </h2>
+      <p class="desc" data-i18n="rebalDesc">Strictly excludes the Superminority and delinquent nodes. Enter your SOL stake to split delegation across high-performing independent validators.</p>
+      <div class="calc-bar">
+        <label for="solAmount" style="font-size:0.84rem;color:var(--muted);" data-i18n="solLabel">Stake to decentralize (SOL):</label>
+        <input id="solAmount" type="number" min="1" step="10" value="100" />
+        <span class="pill" id="splitHint">Split 3× across top 3 outside-superminority picks</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Vote Pubkey</th><th>Comm</th><th>Stake (SOL)</th><th>Score</th><th>Allocation</th><th>Action</th></tr>
+          </thead>
+          <tbody id="rebalBody">
+            <tr><td colspan="7">Loading validators...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sdkTitle">Zero-Dependency Python SDK &amp; CLI Quickstart</h2>
+      <p class="desc" data-i18n="sdkDesc">Drop SolShield into any Solana bot, wallet, or backend to eliminate single-RPC censorship and monitor live decentralization metrics.</p>
+      <div class="code-box">git clone https://github.com/giorgibwork/solshield.git && cd solshield
+python3 -m solshield route --commitment confirmed
+python3 -m solshield snapshot --out docs/data/mainnet_snapshot.json
+python3 -m solshield rebalance --limit 10</div>
+    </section>
+
+    <footer>
+      <div>Built in Georgia for the Solana &amp; Superteam Georgia developer ecosystem · MIT License · Auto-updated every 6h via GitHub Actions</div>
+      <div><a href="https://github.com/giorgibwork/solshield" target="_blank" rel="noopener">Source &amp; Tests</a> · <a href="data/mainnet_snapshot.json" target="_blank" rel="noopener">Raw JSON Telemetry</a></div>
+    </footer>
+  </div>
+  <div class="toast" id="toast">Copied command!</div>
+
+  <script>
+    const I18N = {
+      en: {
+        subtitle: "Solana Decentralization Telemetry & Censorship-Resistant Multi-RPC Router",
+        refreshBtn: "Probe Live Mainnet RPC",
+        kpiNakamoto: "Nakamoto Coefficient",
+        kpiNakamotoNote: "Min validators controlling >33.3% active stake",
+        kpiHealth: "Decentralization Score",
+        kpiTop10: "Top-10 / Top-33 Stake",
+        kpiRpc: "Healthy Public RPCs",
+        chartTitle: "Superminority Stake Concentration (>33.3% Halt Threshold)",
+        chartDesc: "Each bar shows a top validator's share of total active Solana stake. Amber bars form the current Superminority.",
+        rpcTitle: "Censorship-Resistant Multi-RPC Probe",
+        rpcDesc: "Parallel independent RPC probing detects silent slot lag, forks, or provider censorship before dApps route transactions.",
+        rebalTitle: "Raise the Nakamoto Coefficient — Outside-Superminority Validators",
+        rebalBadge: "0–5% Comm · High Uptime",
+        rebalDesc: "Strictly excludes the Superminority and delinquent nodes. Enter your SOL stake to split delegation across high-performing independent validators.",
+        solLabel: "Stake to decentralize (SOL):",
+        sdkTitle: "Zero-Dependency Python SDK & CLI Quickstart",
+        sdkDesc: "Drop SolShield into any Solana bot, wallet, or backend to eliminate single-RPC censorship and monitor live decentralization metrics.",
+      },
+      ka: {
+        subtitle: "Solana-ს დეცენტრალიზაციის ტელემეტრია და ცენზურისგან დაცული Multi-RPC როუტერი",
+        refreshBtn: "Live Mainnet RPC შემოწმება",
+        kpiNakamoto: "ნაკამოტოს კოეფიციენტი",
+        kpiNakamotoNote: "მინიმალური ვალიდატორები >33.3% სტეიკით",
+        kpiHealth: "დეცენტრალიზაციის ქულა",
+        kpiTop10: "Top-10 / Top-33 წილი",
+        kpiRpc: "ჯანსაღი საჯარო RPC-ები",
+        chartTitle: "სუპერუმცირესობის სტეიკის კონცენტრაცია (>33.3% ზღვარი)",
+        chartDesc: "თითოეული სვეტი აჩვენებს ტოპ ვალიდატორის წილს Solana-ს აქტიურ სტეიკში. ნარინჯისფერი სვეტები სუპერუმცირესობაა.",
+        rpcTitle: "ცენზურისგან დაცული Multi-RPC მონიტორი",
+        rpcDesc: "დამოუკიდებელი RPC-ების პარალელური შემოწმება ავლენს ჩამორჩენას, ფორკებს და ცენზურას ტრანზაქციამდე.",
+        rebalTitle: "გაზარდე ნაკამოტოს კოეფიციენტი — დამოუკიდებელი ვალიდატორები",
+        rebalBadge: "0–5% საკომისიო · მაღალი აპტაიმი",
+        rebalDesc: "გამორიცხავს სუპერუმცირესობას. მიუთითე SOL რაოდენობა სტეიკის დეცენტრალიზებული განაწილებისთვის.",
+        solLabel: "გასანაწილებელი სტეიკი (SOL):",
+        sdkTitle: "Python SDK და CLI სწრაფი გაშვება",
+        sdkDesc: "დაამატე SolShield ნებისმიერ Solana dApp-ში ერთი RPC-ის ცენზურისა და გათიშვის რისკის მოსახსნელად.",
+      }
+    };
+
+    let currentLang = "en";
+    let snapshotData = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById("langBtn").textContent = lang === "en" ? "ქართული (KA)" : "English (EN)";
+    }
+
+    function shortKey(k) {
+      return k && k.length > 12 ? k.slice(0, 6) + "…" + k.slice(-5) : (k || "—");
+    }
+
+    function renderChart(vals) {
+      const top = (vals || []).slice(0, 22);
+      if (!top.length) return;
+      const maxPct = Math.max(...top.map(v => v.stake_share_pct), 1);
+      const w = 640, h = 210, padL = 28, padB = 26, barGap = 4;
+      const barW = Math.floor((w - padL - 10) / top.length) - barGap;
+      let bars = "";
+      top.forEach((v, i) => {
+        const bh = Math.max(4, Math.round((v.stake_share_pct / maxPct) * (h - padB - 18)));
+        const x = padL + i * (barW + barGap);
+        const y = h - padB - bh;
+        const fill = v.in_superminority ? "#f5b942" : "#14f195";
+        bars += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="3" fill="${fill}" opacity="0.9"><title>#${v.rank} ${v.vote_pubkey}: ${v.stake_share_pct}% (cum ${v.cumulative_pct}%)</title></rect>`;
+        if (i % 2 === 0) {
+          bars += `<text x="${x + barW / 2}" y="${h - 8}" fill="#8ea3bf" font-size="10" text-anchor="middle" font-family="monospace">#${v.rank}</text>`;
+        }
+      });
+      document.getElementById("svgChart").innerHTML =
+        `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Superminority stake bar chart">${bars}</svg>`;
+    }
+
+    function renderRebalance(recs) {
+      const totalSol = Math.max(1, Number(document.getElementById("solAmount").value) || 100);
+      const perPick = (totalSol / 3).toFixed(1);
+      document.getElementById("splitHint").textContent = `Split: ${perPick} SOL × 3 outside-superminority validators`;
+      const tbody = document.getElementById("rebalBody");
+      const rows = (recs || []).slice(0, 10);
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7">No validators available</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((r, i) => {
+        const alloc = i < 3 ? `${perPick} SOL` : "Backup";
+        const cmd = `solana delegate-stake <STAKE_ACCOUNT> ${r.vote_pubkey}`;
+        return `<tr>
+          <td>#${r.rank_by_stake}</td>
+          <td title="${r.vote_pubkey}">${shortKey(r.vote_pubkey)}</td>
+          <td>${r.commission_pct}%</td>
+          <td>${Number(r.active_stake_sol).toLocaleString()}</td>
+          <td><span class="badge ok">${r.decentralization_score}</span></td>
+          <td>${alloc}</td>
+          <td><button class="btn" style="padding:4px 8px;font-size:0.74rem;" data-cmd="${cmd}">Copy CLI</button></td>
+        </tr>`;
+      }).join("");
+      tbody.querySelectorAll("button[data-cmd]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cmd = btn.getAttribute("data-cmd");
+          if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(() => {});
+          showToast("Copied: " + cmd.slice(0, 42) + "…");
+        });
+      });
+    }
+
+    function renderSnapshot(data) {
+      snapshotData = data;
+      const m = data.metrics || {};
+      const probe = data.rpc_probe || {};
+      document.getElementById("metaEpoch").textContent = `Epoch: ${data.epoch || "—"}`;
+      document.getElementById("metaSlot").textContent = `Slot: ${Number(data.absolute_slot || 0).toLocaleString()}`;
+      document.getElementById("metaUpdated").textContent = `Snapshot: ${data.generated_at_utc || "live"}`;
+      document.getElementById("kpiNakamoto").textContent = String(m.nakamoto_coefficient ?? "—");
+      document.getElementById("kpiHealth").textContent = `${m.decentralization_health_score ?? "—"}/100`;
+      document.getElementById("kpiGiniNote").textContent = `Gini: ${m.gini_coefficient ?? "—"} | HHI: ${m.hhi_index ?? "—"}`;
+      document.getElementById("kpiTop").textContent = `${m.top10_stake_pct ?? "—"}% / ${m.top33_stake_pct ?? "—"}%`;
+      document.getElementById("kpiValsNote").textContent = `Active: ${m.active_validators ?? "—"} | Delinquent: ${m.delinquent_validators ?? "—"} (${m.delinquent_stake_pct ?? 0}%)`;
+      document.getElementById("kpiRpc").textContent = `${probe.healthy_count ?? 0}/${probe.total_endpoints ?? 0}`;
+      document.getElementById("kpiRpcNote").textContent = `Tip Slot: ${Number(probe.tip_slot || 0).toLocaleString()} | Provider: ${data.rpc_provider_used || "multi"}`;
+      document.getElementById("haltBadge").textContent = `Superminority: ${m.nakamoto_coefficient ?? "—"} vals`;
+
+      const rpcBody = document.getElementById("rpcBody");
+      const eps = probe.endpoints || [];
+      rpcBody.innerHTML = eps.map(ep => {
+        const cls = ep.status === "HEALTHY" ? "ok" : (ep.status === "LAGGING_OR_FORKED" ? "warn" : "err");
+        return `<tr>
+          <td>${ep.name}</td>
+          <td>${ep.slot ? Number(ep.slot).toLocaleString() : "—"}</td>
+          <td>${ep.slot_skew !== null && ep.slot_skew !== undefined ? ep.slot_skew : "—"}</td>
+          <td>${ep.ms}ms</td>
+          <td><span class="badge ${cls}">${ep.status}</span></td>
+        </tr>`;
+      }).join("") || '<tr><td colspan="5">No RPC data</td></tr>';
+
+      renderChart(data.superminority_validators || []);
+      renderRebalance(data.recommended_rebalance_validators || []);
+    }
+
+    async function probeLiveBrowserRpc() {
+      const btn = document.getElementById("liveBtn");
+      btn.disabled = true;
+      btn.textContent = "Probing Mainnet…";
+      const endpoints = [
+        { name: "publicnode", url: "https://solana-rpc.publicnode.com" },
+        { name: "solana_official", url: "https://api.mainnet-beta.solana.com" }
+      ];
+      const rows = await Promise.all(endpoints.map(async ep => {
+        const t0 = performance.now();
+        try {
+          const r = await fetch(ep.url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getSlot", params: [{ commitment: "confirmed" }] })
+          });
+          const j = await r.json();
+          const ms = Math.round(performance.now() - t0);
+          return { name: ep.name, slot: j.result || null, ms, ok: typeof j.result === "number" };
+        } catch {
+          return { name: ep.name, slot: null, ms: Math.round(performance.now() - t0), ok: false };
+        }
+      }));
+      const maxSlot = Math.max(...rows.filter(r => r.ok).map(r => r.slot), 0);
+      if (maxSlot > 0 && snapshotData) {
+        snapshotData.absolute_slot = maxSlot;
+        snapshotData.rpc_probe = {
+          healthy_count: rows.filter(r => r.ok).length,
+          total_endpoints: rows.length,
+          tip_slot: maxSlot,
+          endpoints: rows.map(r => ({
+            name: r.name,
+            slot: r.slot,
+            slot_skew: r.ok ? (maxSlot - r.slot) : null,
+            ms: r.ms,
+            status: r.ok ? ((maxSlot - r.slot) > 18 ? "LAGGING_OR_FORKED" : "HEALTHY") : "UNREACHABLE_OR_BLOCKED"
+          }))
+        };
+        snapshotData.generated_at_utc = new Date().toISOString().replace(/\.\d+Z$/, "Z") + " (live)";
+        renderSnapshot(snapshotData);
+        showToast("Live Solana Mainnet slot verified: " + maxSlot.toLocaleString());
+      } else {
+        showToast("Browser CORS/rate-limit hit — showing verified 6h GitHub Actions snapshot");
+      }
+      btn.disabled = false;
+      applyLang(currentLang);
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => applyLang(currentLang === "en" ? "ka" : "en"));
+    document.getElementById("liveBtn").addEventListener("click", probeLiveBrowserRpc);
+    document.getElementById("solAmount").addEventListener("input", () => {
+      if (snapshotData) renderRebalance(snapshotData.recommended_rebalance_validators || []);
+    });
+
+    fetch("data/mainnet_snapshot.json")
+      .then(r => r.json())
+      .then(renderSnapshot)
+      .catch(() => {
+        document.getElementById("netStatus").textContent = "SNAPSHOT ERROR";
+        document.getElementById("netDot").className = "dot err";
+      });
+  </script>
+</body>
+</html>

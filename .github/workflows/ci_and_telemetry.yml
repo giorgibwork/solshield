@@ -1,0 +1,47 @@
+name: SolShield CI, Live Mainnet Telemetry & Pages Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  test-and-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run SolShield Unit Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Capture Live Solana Mainnet-Beta Decentralization & Multi-RPC Snapshot
+        run: python3 -m solshield snapshot --out docs/data/mainnet_snapshot.json
+      - name: Commit Fresh Mainnet Telemetry Snapshot (if changed)
+        run: |
+          git config user.name "solshield-bot"
+          git config user.email "solshield-bot@users.noreply.github.com"
+          git add docs/data/mainnet_snapshot.json
+          git diff --staged --quiet || (git commit -m "chore(telemetry): update live Solana Mainnet-Beta Nakamoto & RPC snapshot" && git push)
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy-pages:
+    needs: test-and-snapshot
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy SolShield Live Dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
