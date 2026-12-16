@@ -1,24 +1,24 @@
 {
   "ok": true,
-  "generated_at_utc": "2026-12-16T16:56:50Z",
+  "generated_at_utc": "2026-12-16T23:54:21Z",
   "network": "mainnet-beta",
   "epoch": 1116,
-  "absolute_slot": 482278885,
-  "transaction_count": 571480488900,
+  "absolute_slot": 482394512,
+  "transaction_count": 571533307603,
   "metrics": {
     "nakamoto_coefficient": 18,
     "liveness_supermajority_count": 74,
-    "decentralization_health_score": 71.9,
-    "gini_coefficient": 0.7294,
-    "hhi_index": 104.6,
-    "active_validators": 633,
-    "delinquent_validators": 49,
-    "total_active_stake_sol": 415002566.8,
-    "delinquent_stake_sol": 894837.3,
-    "delinquent_stake_pct": 0.215,
-    "top10_stake_pct": 25.01,
-    "top20_stake_pct": 35.66,
-    "top33_stake_pct": 46.43
+    "decentralization_health_score": 72.6,
+    "gini_coefficient": 0.7296,
+    "hhi_index": 104.2,
+    "active_validators": 637,
+    "delinquent_validators": 45,
+    "total_active_stake_sol": 415752571.3,
+    "delinquent_stake_sol": 144832.8,
+    "delinquent_stake_pct": 0.035,
+    "top10_stake_pct": 24.96,
+    "top20_stake_pct": 35.6,
+    "top33_stake_pct": 46.34
   },
   "superminority_validators": [
     {
@@ -28,8 +28,8 @@
       "node_pubkey": "AgasPtDaFpC1b9Zuj2xG5CzppnnySEE6F59Yk9KszXzZ",
       "commission_pct": 7,
       "active_stake_sol": 16501859.4,
-      "stake_share_pct": 3.976,
-      "cumulative_pct": 3.98
+      "stake_share_pct": 3.969,
+      "cumulative_pct": 3.97
     },
     {
       "rank": 2,
@@ -38,8 +38,8 @@
       "node_pubkey": "HEL1USMZKAL2odpNBj2oCjffnFGaYwmbGmyewGv1e2TU",
       "commission_pct": 0,
       "active_stake_sol": 16384367.4,
-      "stake_share_pct": 3.948,
-      "cumulative_pct": 7.92
+      "stake_share_pct": 3.941,
+      "cumulative_pct": 7.91
     },
     {
       "rank": 3,
@@ -48,8 +48,8 @@
       "node_pubkey": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
       "commission_pct": 0,
       "active_stake_sol": 11056442.8,
-      "stake_share_pct": 2.664,
-      "cumulative_pct": 10.59
+      "stake_share_pct": 2.659,
+      "cumulative_pct": 10.57
     },
     {
       "rank": 4,
@@ -58,8 +58,8 @@
       "node_pubkey": "7jtWrBuj9k2E5RnoHGWSBosBwqwjZMvEnhe9qGLJdhT4",
       "commission_pct": 10,
       "active_stake_sol": 10352948.2,
-      "stake_share_pct": 2.495,
-      "cumulative_pct": 13.08
+      "stake_share_pct": 2.49,
+      "cumulative_pct": 13.06
     },
     {
       "rank": 5,
@@ -68,8 +68,8 @@
       "node_pubkey": "E1r4Psq84tHfQ6aPTvvDka4U3u8zPVD7gEUrH25RdxHL",
       "commission_pct": 0,
       "active_stake_sol": 9978659.7,
-      "stake_share_pct": 2.404,
-      "cumulative_pct": 15.49
+      "stake_share_pct": 2.4,
+      "cumulative_pct": 15.46
     },
     {
       "rank": 6,
@@ -78,8 +78,8 @@
       "node_pubkey": "E8fRwe9kbkZLYVMq218BAD5fuTqQQe2ukr97cDSwbNTE",
       "commission_pct": 7,
       "active_stake_sol": 9145845.9,
-      "stake_share_pct": 2.204,
-      "cumulative_pct": 17.69
+      "stake_share_pct": 2.2,
+      "cumulative_pct": 17.66
     },
     {
       "rank": 7,
@@ -88,8 +88,8 @@
       "node_pubkey": "JUPiTERkf97eKN222JwY7bkpWuJnwqKtT44fsbJfhkr",
       "commission_pct": 5,
       "active_stake_sol": 8903589.6,
-      "stake_share_pct": 2.145,
-      "cumulative_pct": 19.84
+      "stake_share_pct": 2.142,
+      "cumulative_pct": 19.8
     },
     {
       "rank": 8,
@@ -98,8 +98,8 @@
       "node_pubkey": "EvnRmnMrd69kFdbLMxWkTn1icZ7DCceRhvmb2SJXqDo4",
       "commission_pct": 7,
       "active_stake_sol": 8059706.8,
-      "stake_share_pct": 1.942,
-      "cumulative_pct": 21.78
+      "stake_share_pct": 1.939,
+      "cumulative_pct": 21.74
     },
     {
       "rank": 9,
@@ -108,8 +108,8 @@
       "node_pubkey": "Awes4Tr6TX8JDzEhCZY2QVNimT6iD1zWHzf1vNyGvpLM",
       "commission_pct": 0,
       "active_stake_sol": 6920373.5,
-      "stake_share_pct": 1.668,
-      "cumulative_pct": 23.45
+      "stake_share_pct": 1.665,
+      "cumulative_pct": 23.4
     },
     {
       "rank": 10,
@@ -118,8 +118,8 @@
       "node_pubkey": "5pPRHniefFjkiaArbGX3Y8NUysJmQ9tMZg3FrFGwHzSm",
       "commission_pct": 5,
       "active_stake_sol": 6470953.1,
-      "stake_share_pct": 1.559,
-      "cumulative_pct": 25.01
+      "stake_share_pct": 1.556,
+      "cumulative_pct": 24.96
     },
     {
       "rank": 11,
@@ -128,8 +128,8 @@
       "node_pubkey": "5Cchr1XGEg7dbBXByV5NY2ad8jfxAM7HA3x8D56rq9Ux",
       "commission_pct": 10,
       "active_stake_sol": 6170239.0,
-      "stake_share_pct": 1.487,
-      "cumulative_pct": 26.49
+      "stake_share_pct": 1.484,
+      "cumulative_pct": 26.44
     },
     {
       "rank": 12,
@@ -138,8 +138,8 @@
       "node_pubkey": "Fc6NNdS2j3EmrWbU6Uqt6wsKB5ef72NjaWfNxKYbULGD",
       "commission_pct": 5,
       "active_stake_sol": 4551848.1,
-      "stake_share_pct": 1.097,
-      "cumulative_pct": 27.59
+      "stake_share_pct": 1.095,
+      "cumulative_pct": 27.54
     },
     {
       "rank": 13,
@@ -148,8 +148,8 @@
       "node_pubkey": "9jxgosAfHgHzwnxsHw4RAZYaLVokMbnYtmiZBreynGFP",
       "commission_pct": 100,
       "active_stake_sol": 4477330.0,
-      "stake_share_pct": 1.079,
-      "cumulative_pct": 28.67
+      "stake_share_pct": 1.077,
+      "cumulative_pct": 28.62
     },
     {
       "rank": 14,
@@ -158,8 +158,8 @@
       "node_pubkey": "9rkJMARqK6VBkcxGfKBAwnA44gPAfGxPbPsfsggFNDSQ",
       "commission_pct": 8,
       "active_stake_sol": 4363335.7,
-      "stake_share_pct": 1.051,
-      "cumulative_pct": 29.72
+      "stake_share_pct": 1.05,
+      "cumulative_pct": 29.67
     },
     {
       "rank": 15,
@@ -168,8 +168,8 @@
       "node_pubkey": "GnC339vkyXRm1jRX69dt9mapPPu2LbzXfSDoxc91qta6",
       "commission_pct": 7,
       "active_stake_sol": 4221763.6,
-      "stake_share_pct": 1.017,
-      "cumulative_pct": 30.74
+      "stake_share_pct": 1.015,
+      "cumulative_pct": 30.68
     },
     {
       "rank": 16,
@@ -178,8 +178,8 @@
       "node_pubkey": "9eGrDohdNTAo61DRHyfMuqKWXqYnA3i254Wiszxe8FoY",
       "commission_pct": 5,
       "active_stake_sol": 4169636.7,
-      "stake_share_pct": 1.005,
-      "cumulative_pct": 31.74
+      "stake_share_pct": 1.003,
+      "cumulative_pct": 31.68
     },
     {
       "rank": 17,
@@ -188,8 +188,8 @@
       "node_pubkey": "JD549HsbJHeEKKUrKgg4Fj2iyv2RGjsV7NTZjZUrHybB",
       "commission_pct": 0,
       "active_stake_sol": 4155186.4,
-      "stake_share_pct": 1.001,
-      "cumulative_pct": 32.74
+      "stake_share_pct": 0.999,
+      "cumulative_pct": 32.68
     },
     {
       "rank": 18,
@@ -198,8 +198,8 @@
       "node_pubkey": "EkvdKhULbMFqjKBKotAzGi3kwMvMpYNDKJXXQQmi6C1f",
       "commission_pct": 100,
       "active_stake_sol": 4062307.5,
-      "stake_share_pct": 0.979,
-      "cumulative_pct": 33.72
+      "stake_share_pct": 0.977,
+      "cumulative_pct": 33.66
     },
     {
       "rank": 19,
@@ -208,8 +208,8 @@
       "node_pubkey": "5ZqveVffQPiUbkjBg4KD9kib1MKHLqiFno4ke9jSq9qk",
       "commission_pct": 100,
       "active_stake_sol": 4022815.1,
-      "stake_share_pct": 0.969,
-      "cumulative_pct": 34.69
+      "stake_share_pct": 0.968,
+      "cumulative_pct": 34.63
     },
     {
       "rank": 20,
@@ -218,8 +218,8 @@
       "node_pubkey": "FBKFWadXZJahGtFitAsBvbqh5968gLY7dMBBJUoUjeNi",
       "commission_pct": 100,
       "active_stake_sol": 4022066.9,
-      "stake_share_pct": 0.969,
-      "cumulative_pct": 35.66
+      "stake_share_pct": 0.967,
+      "cumulative_pct": 35.6
     },
     {
       "rank": 21,
@@ -228,8 +228,8 @@
       "node_pubkey": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
       "commission_pct": 100,
       "active_stake_sol": 4011703.5,
-      "stake_share_pct": 0.967,
-      "cumulative_pct": 36.63
+      "stake_share_pct": 0.965,
+      "cumulative_pct": 36.56
     },
     {
       "rank": 22,
@@ -238,8 +238,8 @@
       "node_pubkey": "A1vqhA2fS6K7CvHsJKX1ACcHJFEmyRg4KuR5pctHANy4",
       "commission_pct": 100,
       "active_stake_sol": 3973906.9,
-      "stake_share_pct": 0.958,
-      "cumulative_pct": 37.58
+      "stake_share_pct": 0.956,
+      "cumulative_pct": 37.52
     },
     {
       "rank": 23,
@@ -248,8 +248,8 @@
       "node_pubkey": "Hz5aLvpKScNWoe9YZWxBLrQA3qzHJivBGtfciMekk8m5",
       "commission_pct": 100,
       "active_stake_sol": 3883044.0,
-      "stake_share_pct": 0.936,
-      "cumulative_pct": 38.52
+      "stake_share_pct": 0.934,
+      "cumulative_pct": 38.45
     },
     {
       "rank": 24,
@@ -258,8 +258,8 @@
       "node_pubkey": "87CcUxpyR72ZyfaZirj86mqkbk5uuU2EfnwTegVMLJL5",
       "commission_pct": 0,
       "active_stake_sol": 3779331.1,
-      "stake_share_pct": 0.911,
-      "cumulative_pct": 39.43
+      "stake_share_pct": 0.909,
+      "cumulative_pct": 39.36
     },
     {
       "rank": 25,
@@ -268,275 +268,275 @@
       "node_pubkey": "shftkxnsXmqAkmLgz9Mn7bNB5Fr6mKgFc58kFHfVikj",
       "commission_pct": 0,
       "active_stake_sol": 3757738.7,
-      "stake_share_pct": 0.905,
-      "cumulative_pct": 40.34
+      "stake_share_pct": 0.904,
+      "cumulative_pct": 40.26
     }
   ],
   "recommended_rebalance_validators": [
     {
-      "rank_by_stake": 361,
-      "vote_pubkey": "GakAanHMN4dYY8rMKL1e6uUKjNJj2nN2sENFaxzdMEBm",
-      "node_pubkey": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
-      "commission_pct": 0,
-      "active_stake_sol": 142990.0,
-      "stake_share_pct": 0.0345,
-      "recent_epoch_credits": 11796075384,
-      "decentralization_score": 123.43,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> GakAanHMN4dYY8rMKL1e6uUKjNJj2nN2sENFaxzdMEBm"
-    },
-    {
-      "rank_by_stake": 327,
-      "vote_pubkey": "7emL18Bnve7wbYE9Az7vYJjikxN6YPU81igf6rVU5FN8",
-      "node_pubkey": "8LDyyeJQTjR2hNRpjEVYNT2WFMXDpiCs4r98EpWSTt8D",
-      "commission_pct": 0,
-      "active_stake_sol": 163265.1,
-      "stake_share_pct": 0.0393,
-      "recent_epoch_credits": 12345441921,
-      "decentralization_score": 123.35,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 7emL18Bnve7wbYE9Az7vYJjikxN6YPU81igf6rVU5FN8"
-    },
-    {
-      "rank_by_stake": 298,
+      "rank_by_stake": 300,
       "vote_pubkey": "7PmWxxiTneGteGxEYvzj5pGDVMQ4nuN9DfUypEXmaA8o",
       "node_pubkey": "8GLRbAstsabZuZUx73AoyfGi1FRCWSUhRgMugFyofEz7",
       "commission_pct": 0,
       "active_stake_sol": 175858.3,
-      "stake_share_pct": 0.0424,
-      "recent_epoch_credits": 11315268656,
+      "stake_share_pct": 0.0423,
+      "recent_epoch_credits": 19367206617,
       "decentralization_score": 123.3,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 7PmWxxiTneGteGxEYvzj5pGDVMQ4nuN9DfUypEXmaA8o"
     },
     {
-      "rank_by_stake": 296,
+      "rank_by_stake": 298,
       "vote_pubkey": "cover89z945JotsCRGdbjakJm4rnL5XspFSPgN1mVZj",
       "node_pubkey": "CVRr5oHCAAooVbYze7CvXtRp4FUtkMCSqBZU7MVu8v8e",
       "commission_pct": 0,
       "active_stake_sol": 176359.9,
-      "stake_share_pct": 0.0425,
-      "recent_epoch_credits": 11902444160,
+      "stake_share_pct": 0.0424,
+      "recent_epoch_credits": 19114533796,
       "decentralization_score": 123.29,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> cover89z945JotsCRGdbjakJm4rnL5XspFSPgN1mVZj"
     },
     {
-      "rank_by_stake": 289,
+      "rank_by_stake": 291,
       "vote_pubkey": "DPmsofVJ1UMRZADgwYAHotJnazMwohHzRHSoomL6Qcao",
       "node_pubkey": "8yjHdsCgx3bp2zEwGiWSMgwpFaCSzfYAHT1vk7KJBqhN",
       "commission_pct": 0,
       "active_stake_sol": 180287.2,
       "stake_share_pct": 0.0434,
-      "recent_epoch_credits": 11077740718,
+      "recent_epoch_credits": 18857720289,
       "decentralization_score": 123.28,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> DPmsofVJ1UMRZADgwYAHotJnazMwohHzRHSoomL6Qcao"
     },
     {
-      "rank_by_stake": 286,
+      "rank_by_stake": 288,
       "vote_pubkey": "CiTYUYPAPHdcri5yEfsmqVcs54J6j8X1QaiFLgYqMVe",
       "node_pubkey": "ciTyjzN9iyobidMycjyqRRM7vXAHXkFzH3m8vEr6cQj",
       "commission_pct": 0,
       "active_stake_sol": 183076.4,
-      "stake_share_pct": 0.0441,
-      "recent_epoch_credits": 12903314130,
+      "stake_share_pct": 0.044,
+      "recent_epoch_credits": 19654523672,
       "decentralization_score": 123.27,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> CiTYUYPAPHdcri5yEfsmqVcs54J6j8X1QaiFLgYqMVe"
     },
     {
-      "rank_by_stake": 280,
+      "rank_by_stake": 282,
       "vote_pubkey": "BH2PMb9vuHxkVFMMHbH8iudCoBfUoX5tVaHfnEkKJ2gQ",
       "node_pubkey": "H9ENbtmy2tWFtAJNmpC8xQtbcr1NTp4FXLdphRaG8L2T",
       "commission_pct": 0,
       "active_stake_sol": 191204.1,
-      "stake_share_pct": 0.0461,
-      "recent_epoch_credits": 12314370948,
+      "stake_share_pct": 0.046,
+      "recent_epoch_credits": 19520051022,
       "decentralization_score": 123.24,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BH2PMb9vuHxkVFMMHbH8iudCoBfUoX5tVaHfnEkKJ2gQ"
     },
     {
-      "rank_by_stake": 282,
+      "rank_by_stake": 284,
       "vote_pubkey": "5szskKdH8nfnUuHTvn9hnhH3Xuvo7RVmcDDvD5WD7yNh",
       "node_pubkey": "Ee8dX3qtwrDRnxYK6NGQfmMeKT3Qpp2QZHpxiAiw23W9",
       "commission_pct": 0,
       "active_stake_sol": 190024.6,
-      "stake_share_pct": 0.0458,
-      "recent_epoch_credits": 11134186574,
+      "stake_share_pct": 0.0457,
+      "recent_epoch_credits": 18587787936,
       "decentralization_score": 123.24,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 5szskKdH8nfnUuHTvn9hnhH3Xuvo7RVmcDDvD5WD7yNh"
     },
     {
-      "rank_by_stake": 293,
-      "vote_pubkey": "Cu4GibmVNncBa4NWD8JpDcBKc29NnSWH9h8YHgTQn5f2",
-      "node_pubkey": "9XhmwxwWtoR6oD4xpSHutoTXku8hXyq76XoTKFZb7ct7",
-      "commission_pct": 0,
-      "active_stake_sol": 178292.5,
-      "stake_share_pct": 0.043,
-      "recent_epoch_credits": 10783657827,
-      "decentralization_score": 123.22,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> Cu4GibmVNncBa4NWD8JpDcBKc29NnSWH9h8YHgTQn5f2"
-    },
-    {
-      "rank_by_stake": 263,
+      "rank_by_stake": 265,
       "vote_pubkey": "H9p8zGs56CnL4b7RrbwQ6htc6V4K8PUtKvqH2m7hYAtL",
       "node_pubkey": "AiBEt9kE8yZ4CnaLfTCGMp7Fg2wCtqhPTfvJ8D3zrLfu",
       "commission_pct": 0,
       "active_stake_sol": 200502.6,
-      "stake_share_pct": 0.0483,
-      "recent_epoch_credits": 12010441769,
+      "stake_share_pct": 0.0482,
+      "recent_epoch_credits": 18843530435,
       "decentralization_score": 123.2,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> H9p8zGs56CnL4b7RrbwQ6htc6V4K8PUtKvqH2m7hYAtL"
     },
     {
-      "rank_by_stake": 257,
+      "rank_by_stake": 259,
       "vote_pubkey": "BeSov1og3sEYyH9JY3ap7QcQDvVX8f4sugfNPf9YLkcV",
       "node_pubkey": "BeSovDCzhEAfgwDyXBuhmCFKsu5WQ3PaX61GEfteNzXM",
       "commission_pct": 0,
       "active_stake_sol": 208519.1,
       "stake_share_pct": 0.0502,
-      "recent_epoch_credits": 12505377506,
+      "recent_epoch_credits": 20316487962,
       "decentralization_score": 123.17,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BeSov1og3sEYyH9JY3ap7QcQDvVX8f4sugfNPf9YLkcV"
     },
     {
-      "rank_by_stake": 251,
+      "rank_by_stake": 253,
       "vote_pubkey": "3ZUQekqiZoybB57y49eqtvSaoonqDwuNbeqEGwN88JkQ",
       "node_pubkey": "PAWsME7oYbjt5TRNc11mBa33JhKnQr9AYherdr9YAZ6",
       "commission_pct": 0,
       "active_stake_sol": 215375.4,
-      "stake_share_pct": 0.0519,
-      "recent_epoch_credits": 13327349632,
+      "stake_share_pct": 0.0518,
+      "recent_epoch_credits": 21328949228,
       "decentralization_score": 123.14,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 3ZUQekqiZoybB57y49eqtvSaoonqDwuNbeqEGwN88JkQ"
     },
     {
-      "rank_by_stake": 248,
+      "rank_by_stake": 250,
       "vote_pubkey": "Hmq1oALENff8DejgYhJxB4njb6pyCtuMKKxotdZicB4n",
       "node_pubkey": "2zykwzzo1pd3H2oSj5j5SRLTvmpa9Nr2S2Bh8tTVd5Tq",
       "commission_pct": 0,
       "active_stake_sol": 221447.0,
-      "stake_share_pct": 0.0534,
-      "recent_epoch_credits": 11420562951,
+      "stake_share_pct": 0.0533,
+      "recent_epoch_credits": 21754647825,
       "decentralization_score": 123.11,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> Hmq1oALENff8DejgYhJxB4njb6pyCtuMKKxotdZicB4n"
     },
     {
-      "rank_by_stake": 283,
-      "vote_pubkey": "9ymU1ayh9mZVyDL4dUUtXKtX1wCaFNzZPGutLJgqzuC1",
-      "node_pubkey": "EN5F2BU5juUEWr9zRNNqKuQMi9zBUY1YLPHV5EyMrvnW",
-      "commission_pct": 0,
-      "active_stake_sol": 188163.8,
-      "stake_share_pct": 0.0453,
-      "recent_epoch_credits": 10753489114,
-      "decentralization_score": 123.11,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 9ymU1ayh9mZVyDL4dUUtXKtX1wCaFNzZPGutLJgqzuC1"
-    },
-    {
-      "rank_by_stake": 243,
+      "rank_by_stake": 245,
       "vote_pubkey": "B1w6SZcyvjyp6zEyStcc8u9AxXAh2AbYvNzMmP9rRKE9",
       "node_pubkey": "AsMpvJ3DZ2Ydu1WTRMAyMH4QjSLiUG39rKzfzvtE1bWr",
       "commission_pct": 0,
       "active_stake_sol": 231382.5,
-      "stake_share_pct": 0.0558,
-      "recent_epoch_credits": 11478907468,
+      "stake_share_pct": 0.0557,
+      "recent_epoch_credits": 20626717878,
       "decentralization_score": 123.07,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> B1w6SZcyvjyp6zEyStcc8u9AxXAh2AbYvNzMmP9rRKE9"
     },
     {
-      "rank_by_stake": 238,
+      "rank_by_stake": 243,
+      "vote_pubkey": "3VZHxnkK1A3HYeWYaqgMebHnc2acgLzRiXYwTNm3ooYM",
+      "node_pubkey": "ECZx4Dfyn2o55KTYbM9r3Dt4VZRcrdfdrst7sUbWgrdU",
+      "commission_pct": 0,
+      "active_stake_sol": 233963.9,
+      "stake_share_pct": 0.0563,
+      "recent_epoch_credits": 21032137300,
+      "decentralization_score": 123.06,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 3VZHxnkK1A3HYeWYaqgMebHnc2acgLzRiXYwTNm3ooYM"
+    },
+    {
+      "rank_by_stake": 239,
+      "vote_pubkey": "FH9xcL7Fqkreq1wSkn2Vf7AfnMEyo2KK7QX32LTFndt6",
+      "node_pubkey": "6VE9GiQPPkaYLJZ7eNKYbmtsxGj8gvuBJHnQYiU3aRMy",
+      "commission_pct": 0,
+      "active_stake_sol": 237206.0,
+      "stake_share_pct": 0.0571,
+      "recent_epoch_credits": 18355511569,
+      "decentralization_score": 123.05,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> FH9xcL7Fqkreq1wSkn2Vf7AfnMEyo2KK7QX32LTFndt6"
+    },
+    {
+      "rank_by_stake": 240,
       "vote_pubkey": "PUFFiNkUHF2DMfbKeUcYTSQckDDtkswfxZCDv5WQqwp",
       "node_pubkey": "puffinQSvKFriPbyE5atyx1ptfnyytovbzxybr1jsyy",
       "commission_pct": 0,
       "active_stake_sol": 236384.2,
-      "stake_share_pct": 0.057,
-      "recent_epoch_credits": 13260181810,
+      "stake_share_pct": 0.0569,
+      "recent_epoch_credits": 22160745452,
       "decentralization_score": 123.05,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> PUFFiNkUHF2DMfbKeUcYTSQckDDtkswfxZCDv5WQqwp"
     },
     {
-      "rank_by_stake": 239,
+      "rank_by_stake": 241,
       "vote_pubkey": "C616NHpqpaiYpqVAv619QL73vEqKJs1mjsJLtAuCzMX6",
       "node_pubkey": "ETcW7iuVraMKLMJayNCCsr9bLvKrJPDczy1CMVMPmXTc",
       "commission_pct": 0,
       "active_stake_sol": 236381.5,
-      "stake_share_pct": 0.057,
-      "recent_epoch_credits": 13613171769,
+      "stake_share_pct": 0.0569,
+      "recent_epoch_credits": 24283726768,
       "decentralization_score": 123.05,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> C616NHpqpaiYpqVAv619QL73vEqKJs1mjsJLtAuCzMX6"
     },
     {
-      "rank_by_stake": 235,
+      "rank_by_stake": 237,
       "vote_pubkey": "3Xn3K5zeTzs4sURj1PCRaF6rvFg2hPgT49B4SiM998f7",
       "node_pubkey": "2gDeeRa3mwPPtw1CMWPkEhRWo9v5izNBBfEXanr8uibX",
       "commission_pct": 0,
       "active_stake_sol": 241320.0,
-      "stake_share_pct": 0.0581,
-      "recent_epoch_credits": 13490299632,
+      "stake_share_pct": 0.058,
+      "recent_epoch_credits": 23398322056,
       "decentralization_score": 123.03,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 3Xn3K5zeTzs4sURj1PCRaF6rvFg2hPgT49B4SiM998f7"
     },
     {
-      "rank_by_stake": 233,
+      "rank_by_stake": 235,
       "vote_pubkey": "BoNKvwirX136zCjcnayEM4W82vn13RKkjm1Sy3UPBdim",
       "node_pubkey": "BoNKmNCGvoHS4CkKvYRnF21iEpUP827pZjhFGdA4t5as",
       "commission_pct": 0,
       "active_stake_sol": 244436.3,
-      "stake_share_pct": 0.0589,
-      "recent_epoch_credits": 12750324845,
+      "stake_share_pct": 0.0588,
+      "recent_epoch_credits": 22752021693,
       "decentralization_score": 123.02,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BoNKvwirX136zCjcnayEM4W82vn13RKkjm1Sy3UPBdim"
     },
     {
-      "rank_by_stake": 226,
+      "rank_by_stake": 228,
       "vote_pubkey": "mnvkHm47ZmRKoSWuQZAfXLRiDPiKCq8PWkMWrp1Wwqe",
       "node_pubkey": "grptonHnt7YSmJokGK9TJJTBXDT8ca4LSWMHCCfzzPa",
       "commission_pct": 0,
       "active_stake_sol": 250878.1,
-      "stake_share_pct": 0.0605,
-      "recent_epoch_credits": 14878036833,
+      "stake_share_pct": 0.0603,
+      "recent_epoch_credits": 24124000167,
       "decentralization_score": 123.0,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> mnvkHm47ZmRKoSWuQZAfXLRiDPiKCq8PWkMWrp1Wwqe"
+    },
+    {
+      "rank_by_stake": 224,
+      "vote_pubkey": "NoRDTy8jpkpjPR7yxahVdoEUPngbojPhFU5jb8TtY4m",
+      "node_pubkey": "NordEHiwa6wT5TCjdeWJzpsA7DSmWQPqfSS7m2b6cv3",
+      "commission_pct": 0,
+      "active_stake_sol": 252186.4,
+      "stake_share_pct": 0.0607,
+      "recent_epoch_credits": 25613035604,
+      "decentralization_score": 122.99,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> NoRDTy8jpkpjPR7yxahVdoEUPngbojPhFU5jb8TtY4m"
+    },
+    {
+      "rank_by_stake": 220,
+      "vote_pubkey": "voteRnv6PBzmiGP8NicWtQiqEJTwKKq2SxtqtdLUJjd",
+      "node_pubkey": "Diman2GphWLwECE3swjrAEAJniezpYLxK1edUydiDZau",
+      "commission_pct": 0,
+      "active_stake_sol": 260990.4,
+      "stake_share_pct": 0.0628,
+      "recent_epoch_credits": 25176867429,
+      "decentralization_score": 122.96,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> voteRnv6PBzmiGP8NicWtQiqEJTwKKq2SxtqtdLUJjd"
     }
   ],
-  "ms": 557.6,
+  "ms": 543.1,
   "rpc_provider_used": "publicnode",
   "rpc_probe": {
     "ok": true,
-    "ms": 437.4,
+    "ms": 422.0,
     "commitment": "confirmed",
     "healthy_count": 3,
     "total_endpoints": 3,
-    "tip_slot": 482278885,
-    "median_slot": 482278884,
+    "tip_slot": 482394512,
+    "median_slot": 482394512,
     "censorship_or_divergence_alerts": [],
     "endpoints": [
       {
         "name": "publicnode",
         "url": "https://solana-rpc.publicnode.com",
         "ok": true,
-        "ms": 56.0,
+        "ms": 95.5,
         "error": "",
-        "result": 482278882,
-        "slot": 482278882,
-        "slot_skew": 3,
+        "result": 482394512,
+        "slot": 482394512,
+        "slot_skew": 0,
         "status": "HEALTHY"
       },
       {
         "name": "solana_official",
         "url": "https://api.mainnet-beta.solana.com",
         "ok": true,
-        "ms": 67.8,
+        "ms": 102.8,
         "error": "",
-        "result": 482278884,
-        "slot": 482278884,
-        "slot_skew": 1,
+        "result": 482394512,
+        "slot": 482394512,
+        "slot_skew": 0,
         "status": "HEALTHY"
       },
       {
         "name": "leorpc_free",
         "url": "https://solana.leorpc.com/?api_key=FREE",
         "ok": true,
-        "ms": 435.9,
+        "ms": 420.6,
         "error": "",
-        "result": 482278885,
-        "slot": 482278885,
-        "slot_skew": 0,
+        "result": 482394511,
+        "slot": 482394511,
+        "slot_skew": 1,
         "status": "HEALTHY"
       }
     ]
