@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "generated_at_utc": "2026-12-18T21:46:37Z",
+  "generated_at_utc": "2026-12-19T04:42:12Z",
   "network": "mainnet-beta",
   "epoch": 1118,
-  "absolute_slot": 483158279,
-  "transaction_count": 571829153673,
+  "absolute_slot": 483272991,
+  "transaction_count": 571874037786,
   "metrics": {
     "nakamoto_coefficient": 18,
     "liveness_supermajority_count": 75,
@@ -274,13 +274,24 @@
   ],
   "recommended_rebalance_validators": [
     {
+      "rank_by_stake": 312,
+      "vote_pubkey": "2g2QU1NDRax6i2mKzRwgRfdBFoDkMC6bj7Zp5Q3i8sCq",
+      "node_pubkey": "9FXD1NXrK6xFU8i4gLAgjj2iMEWTqJhSuQN8tQuDfm2e",
+      "commission_pct": 0,
+      "active_stake_sol": 172795.6,
+      "stake_share_pct": 0.0418,
+      "recent_epoch_credits": 20201758371,
+      "decentralization_score": 123.31,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 2g2QU1NDRax6i2mKzRwgRfdBFoDkMC6bj7Zp5Q3i8sCq"
+    },
+    {
       "rank_by_stake": 304,
       "vote_pubkey": "cover89z945JotsCRGdbjakJm4rnL5XspFSPgN1mVZj",
       "node_pubkey": "CVRr5oHCAAooVbYze7CvXtRp4FUtkMCSqBZU7MVu8v8e",
       "commission_pct": 0,
       "active_stake_sol": 175842.5,
       "stake_share_pct": 0.0426,
-      "recent_epoch_credits": 14323230768,
+      "recent_epoch_credits": 20349808088,
       "decentralization_score": 123.3,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> cover89z945JotsCRGdbjakJm4rnL5XspFSPgN1mVZj"
     },
@@ -291,7 +302,7 @@
       "commission_pct": 0,
       "active_stake_sol": 173867.0,
       "stake_share_pct": 0.0421,
-      "recent_epoch_credits": 13142184729,
+      "recent_epoch_credits": 19994084193,
       "decentralization_score": 123.3,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 7PmWxxiTneGteGxEYvzj5pGDVMQ4nuN9DfUypEXmaA8o"
     },
@@ -302,31 +313,9 @@
       "commission_pct": 0,
       "active_stake_sol": 182402.3,
       "stake_share_pct": 0.0442,
-      "recent_epoch_credits": 13675041424,
+      "recent_epoch_credits": 20402212312,
       "decentralization_score": 123.27,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> HLM6hyDWrEca9QMS92nDBa2AreU1qDkppttPVuJ7E2CU"
-    },
-    {
-      "rank_by_stake": 295,
-      "vote_pubkey": "CiTYUYPAPHdcri5yEfsmqVcs54J6j8X1QaiFLgYqMVe",
-      "node_pubkey": "ciTyjzN9iyobidMycjyqRRM7vXAHXkFzH3m8vEr6cQj",
-      "commission_pct": 0,
-      "active_stake_sol": 181545.5,
-      "stake_share_pct": 0.044,
-      "recent_epoch_credits": 13027642944,
-      "decentralization_score": 123.27,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> CiTYUYPAPHdcri5yEfsmqVcs54J6j8X1QaiFLgYqMVe"
-    },
-    {
-      "rank_by_stake": 292,
-      "vote_pubkey": "DPmsofVJ1UMRZADgwYAHotJnazMwohHzRHSoomL6Qcao",
-      "node_pubkey": "8yjHdsCgx3bp2zEwGiWSMgwpFaCSzfYAHT1vk7KJBqhN",
-      "commission_pct": 0,
-      "active_stake_sol": 183771.5,
-      "stake_share_pct": 0.0445,
-      "recent_epoch_credits": 13092231865,
-      "decentralization_score": 123.26,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> DPmsofVJ1UMRZADgwYAHotJnazMwohHzRHSoomL6Qcao"
     },
     {
       "rank_by_stake": 280,
@@ -335,7 +324,7 @@
       "commission_pct": 0,
       "active_stake_sol": 194465.9,
       "stake_share_pct": 0.0471,
-      "recent_epoch_credits": 12902021870,
+      "recent_epoch_credits": 20693089721,
       "decentralization_score": 123.22,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 242yMU95HFBsubQPoHc4yv4gcbmYSyUUHSFzbGDt6RYt"
     },
@@ -346,20 +335,9 @@
       "commission_pct": 0,
       "active_stake_sol": 198859.4,
       "stake_share_pct": 0.0482,
-      "recent_epoch_credits": 15337445879,
+      "recent_epoch_credits": 25230936125,
       "decentralization_score": 123.2,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> H9p8zGs56CnL4b7RrbwQ6htc6V4K8PUtKvqH2m7hYAtL"
-    },
-    {
-      "rank_by_stake": 260,
-      "vote_pubkey": "BeSov1og3sEYyH9JY3ap7QcQDvVX8f4sugfNPf9YLkcV",
-      "node_pubkey": "BeSovDCzhEAfgwDyXBuhmCFKsu5WQ3PaX61GEfteNzXM",
-      "commission_pct": 0,
-      "active_stake_sol": 208129.1,
-      "stake_share_pct": 0.0504,
-      "recent_epoch_credits": 12493329736,
-      "decentralization_score": 123.17,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BeSov1og3sEYyH9JY3ap7QcQDvVX8f4sugfNPf9YLkcV"
     },
     {
       "rank_by_stake": 313,
@@ -368,9 +346,42 @@
       "commission_pct": 0,
       "active_stake_sol": 172396.1,
       "stake_share_pct": 0.0417,
-      "recent_epoch_credits": 12228485547,
-      "decentralization_score": 123.17,
+      "recent_epoch_credits": 19895653323,
+      "decentralization_score": 123.19,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> nymsndUdAZyUPpWYz5VEg8Ghj9cFvwTRgciLogpmYaQ"
+    },
+    {
+      "rank_by_stake": 260,
+      "vote_pubkey": "BeSov1og3sEYyH9JY3ap7QcQDvVX8f4sugfNPf9YLkcV",
+      "node_pubkey": "BeSovDCzhEAfgwDyXBuhmCFKsu5WQ3PaX61GEfteNzXM",
+      "commission_pct": 0,
+      "active_stake_sol": 208129.1,
+      "stake_share_pct": 0.0504,
+      "recent_epoch_credits": 22000361720,
+      "decentralization_score": 123.17,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BeSov1og3sEYyH9JY3ap7QcQDvVX8f4sugfNPf9YLkcV"
+    },
+    {
+      "rank_by_stake": 258,
+      "vote_pubkey": "BH2PMb9vuHxkVFMMHbH8iudCoBfUoX5tVaHfnEkKJ2gQ",
+      "node_pubkey": "H9ENbtmy2tWFtAJNmpC8xQtbcr1NTp4FXLdphRaG8L2T",
+      "commission_pct": 0,
+      "active_stake_sol": 210046.7,
+      "stake_share_pct": 0.0509,
+      "recent_epoch_credits": 23804770434,
+      "decentralization_score": 123.16,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BH2PMb9vuHxkVFMMHbH8iudCoBfUoX5tVaHfnEkKJ2gQ"
+    },
+    {
+      "rank_by_stake": 255,
+      "vote_pubkey": "3ZUQekqiZoybB57y49eqtvSaoonqDwuNbeqEGwN88JkQ",
+      "node_pubkey": "PAWsME7oYbjt5TRNc11mBa33JhKnQr9AYherdr9YAZ6",
+      "commission_pct": 0,
+      "active_stake_sol": 213805.5,
+      "stake_share_pct": 0.0518,
+      "recent_epoch_credits": 20021151915,
+      "decentralization_score": 123.14,
+      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 3ZUQekqiZoybB57y49eqtvSaoonqDwuNbeqEGwN88JkQ"
     },
     {
       "rank_by_stake": 252,
@@ -379,7 +390,7 @@
       "commission_pct": 0,
       "active_stake_sol": 220856.1,
       "stake_share_pct": 0.0535,
-      "recent_epoch_credits": 14032866495,
+      "recent_epoch_credits": 23502552883,
       "decentralization_score": 123.12,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> Hmq1oALENff8DejgYhJxB4njb6pyCtuMKKxotdZicB4n"
     },
@@ -390,20 +401,9 @@
       "commission_pct": 0,
       "active_stake_sol": 223609.0,
       "stake_share_pct": 0.0541,
-      "recent_epoch_credits": 14644999757,
+      "recent_epoch_credits": 24385406922,
       "decentralization_score": 123.11,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> mnvkHm47ZmRKoSWuQZAfXLRiDPiKCq8PWkMWrp1Wwqe"
-    },
-    {
-      "rank_by_stake": 258,
-      "vote_pubkey": "BH2PMb9vuHxkVFMMHbH8iudCoBfUoX5tVaHfnEkKJ2gQ",
-      "node_pubkey": "H9ENbtmy2tWFtAJNmpC8xQtbcr1NTp4FXLdphRaG8L2T",
-      "commission_pct": 0,
-      "active_stake_sol": 210046.7,
-      "stake_share_pct": 0.0509,
-      "recent_epoch_credits": 12269187850,
-      "decentralization_score": 123.1,
-      "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BH2PMb9vuHxkVFMMHbH8iudCoBfUoX5tVaHfnEkKJ2gQ"
     },
     {
       "rank_by_stake": 246,
@@ -412,7 +412,7 @@
       "commission_pct": 0,
       "active_stake_sol": 227059.3,
       "stake_share_pct": 0.055,
-      "recent_epoch_credits": 17412297917,
+      "recent_epoch_credits": 25628271015,
       "decentralization_score": 123.09,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> B1w6SZcyvjyp6zEyStcc8u9AxXAh2AbYvNzMmP9rRKE9"
     },
@@ -423,7 +423,7 @@
       "commission_pct": 0,
       "active_stake_sol": 230363.7,
       "stake_share_pct": 0.0558,
-      "recent_epoch_credits": 27755905040,
+      "recent_epoch_credits": 43236287270,
       "decentralization_score": 123.08,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 5s3vajJvaAbabQvxFdiMfg14y23b2jvK6K2Mw4PYcYK"
     },
@@ -434,7 +434,7 @@
       "commission_pct": 0,
       "active_stake_sol": 233352.8,
       "stake_share_pct": 0.0565,
-      "recent_epoch_credits": 12691035458,
+      "recent_epoch_credits": 21259366246,
       "decentralization_score": 123.07,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 3VZHxnkK1A3HYeWYaqgMebHnc2acgLzRiXYwTNm3ooYM"
     },
@@ -445,7 +445,7 @@
       "commission_pct": 0,
       "active_stake_sol": 234749.3,
       "stake_share_pct": 0.0568,
-      "recent_epoch_credits": 14186379343,
+      "recent_epoch_credits": 21665482062,
       "decentralization_score": 123.06,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> C616NHpqpaiYpqVAv619QL73vEqKJs1mjsJLtAuCzMX6"
     },
@@ -456,7 +456,7 @@
       "commission_pct": 0,
       "active_stake_sol": 239773.2,
       "stake_share_pct": 0.0581,
-      "recent_epoch_credits": 15192818294,
+      "recent_epoch_credits": 25041551008,
       "decentralization_score": 123.04,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> 3Xn3K5zeTzs4sURj1PCRaF6rvFg2hPgT49B4SiM998f7"
     },
@@ -467,7 +467,7 @@
       "commission_pct": 0,
       "active_stake_sol": 239563.9,
       "stake_share_pct": 0.058,
-      "recent_epoch_credits": 13126822319,
+      "recent_epoch_credits": 21220706808,
       "decentralization_score": 123.04,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> PUFFiNkUHF2DMfbKeUcYTSQckDDtkswfxZCDv5WQqwp"
     },
@@ -478,7 +478,7 @@
       "commission_pct": 0,
       "active_stake_sol": 242642.1,
       "stake_share_pct": 0.0588,
-      "recent_epoch_credits": 16423436243,
+      "recent_epoch_credits": 26328854753,
       "decentralization_score": 123.03,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> BoNKvwirX136zCjcnayEM4W82vn13RKkjm1Sy3UPBdim"
     },
@@ -489,31 +489,31 @@
       "commission_pct": 0,
       "active_stake_sol": 253117.2,
       "stake_share_pct": 0.0613,
-      "recent_epoch_credits": 14474946306,
+      "recent_epoch_credits": 26572945833,
       "decentralization_score": 122.99,
       "delegate_cmd": "solana delegate-stake <STAKE_ACCOUNT> NoRDTy8jpkpjPR7yxahVdoEUPngbojPhFU5jb8TtY4m"
     }
   ],
-  "ms": 606.1,
+  "ms": 566.0,
   "rpc_provider_used": "publicnode",
   "rpc_probe": {
     "ok": true,
-    "ms": 459.5,
+    "ms": 405.5,
     "commitment": "confirmed",
     "healthy_count": 3,
     "total_endpoints": 3,
-    "tip_slot": 483158278,
-    "median_slot": 483158278,
+    "tip_slot": 483272990,
+    "median_slot": 483272990,
     "censorship_or_divergence_alerts": [],
     "endpoints": [
       {
         "name": "publicnode",
         "url": "https://solana-rpc.publicnode.com",
         "ok": true,
-        "ms": 80.5,
+        "ms": 83.9,
         "error": "",
-        "result": 483158276,
-        "slot": 483158276,
+        "result": 483272988,
+        "slot": 483272988,
         "slot_skew": 2,
         "status": "HEALTHY"
       },
@@ -521,10 +521,10 @@
         "name": "solana_official",
         "url": "https://api.mainnet-beta.solana.com",
         "ok": true,
-        "ms": 115.9,
+        "ms": 97.5,
         "error": "",
-        "result": 483158278,
-        "slot": 483158278,
+        "result": 483272990,
+        "slot": 483272990,
         "slot_skew": 0,
         "status": "HEALTHY"
       },
@@ -532,10 +532,10 @@
         "name": "leorpc_free",
         "url": "https://solana.leorpc.com/?api_key=FREE",
         "ok": true,
-        "ms": 457.4,
+        "ms": 403.6,
         "error": "",
-        "result": 483158278,
-        "slot": 483158278,
+        "result": 483272990,
+        "slot": 483272990,
         "slot_skew": 0,
         "status": "HEALTHY"
       }
